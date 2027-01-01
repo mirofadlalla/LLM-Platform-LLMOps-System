@@ -15,6 +15,7 @@ from sqlalchemy.orm import Session
 
 from app.api.controllers.prompt_controller import prompt_controller
 from app.core.database import get_db
+from app.core.security import get_api_key
 from app.schemas.prompt import (
     ActivatePromptVersionResponse,
     PromptCreate,
@@ -25,7 +26,7 @@ from app.schemas.prompt import (
     PromptVersionResponse,
 )
 
-router = APIRouter(tags=["prompts"])
+router = APIRouter(tags=["prompts"], dependencies=[Depends(get_api_key)])
 
 
 @router.post("/prompts", response_model=PromptCreateResponse)
