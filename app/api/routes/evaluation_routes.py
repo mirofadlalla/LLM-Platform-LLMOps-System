@@ -15,9 +15,10 @@ from sqlalchemy.orm import Session
 
 from app.api.controllers.evaluation_controller import evaluation_controller
 from app.core.database import get_db
+from app.core.security import get_api_key
 from app.schemas.evaluation import EvaluationResponse, GoldenExampleCreate
 
-router = APIRouter(tags=["evaluations"])
+router = APIRouter(tags=["evaluations"], dependencies=[Depends(get_api_key)])
 
 
 @router.post("/prompts/{prompt_id}/golden-examples")
